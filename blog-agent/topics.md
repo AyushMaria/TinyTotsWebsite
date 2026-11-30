@@ -13,7 +13,7 @@ Admissions season (Nov–Mar) topics come first so they are indexed while parent
 - [ ] Makar Sankranti with little ones: til-gul, kites and safe fun — season: Dec–Jan
 - [x] Screen time for toddlers and preschoolers: what the guidelines say — season: any — screen-time-toddlers-preschoolers, 2026-11-16
 - [x] Building a calm bedtime routine for preschoolers — season: any — calm-bedtime-routine-preschoolers, 2026-11-23
-- [ ] Fine motor activities that get hands ready for writing — season: any
+- [x] Fine motor activities that get hands ready for writing — season: any — fine-motor-activities-before-writing, 2026-11-30
 - [ ] Raising a bilingual child: Marathi, Hindi and English at home — season: any
 - [ ] Reading aloud to preschoolers: why it matters and how to start — season: any
 - [ ] Holi with young children: safe colours and gentle fun — season: Feb–Mar
