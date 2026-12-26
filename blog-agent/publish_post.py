@@ -22,10 +22,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qsl, urlencode, urlunsplit
 
+import site_pages
+
 ROOT = Path(__file__).resolve().parent.parent
 AGENT = ROOT / "blog-agent"
 POSTS_JSON = AGENT / "posts.json"
 TEMPLATE = AGENT / "post-template.html"
+PAGES_UPDATED = "2026-12-26"  # change when the words in site_pages.py change
 SITE = "https://www.tinytotskindergarten.com"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 UTM = "utm_source=tinytots_kindergarten&utm_medium=referral"
@@ -33,7 +36,7 @@ UTM = "utm_source=tinytots_kindergarten&utm_medium=referral"
 ALLOWED_TAGS = {"p", "h3", "ul", "ol", "li", "strong", "em", "a", "br"}
 REQUIRED_FIELDS = ["slug", "date", "title", "seo_title", "description", "keywords",
                    "hero_subtitle", "listing_text", "card_title", "card_text",
-                   "read_more", "image", "related", "body_html"]
+                   "read_more", "image", "group", "related", "body_html"]
 
 
 class Problem(Exception):
@@ -182,8 +185,18 @@ def validate_draft(d, posts, today=None):
         errs.append("body must mention Aurangabad / Sambhajinagar at least twice")
     if body.count("<h3>") < 3:
         errs.append("body needs at least 3 <h3> subheadings")
-    if not any(h in ("/#programs", "/#contact") for h in chk.links):
-        errs.append('body must link to "/#programs" or "/#contact"')
+    own_pages = {"/" + site_pages.GUIDE} | {"/" + x["file"] for x in site_pages.PROGRAMS}
+    if not any(h in own_pages for h in chk.links):
+        errs.append("body must link to a class page or the parent's guide: " + ", ".join(sorted(own_pages)))
+    if not any(h[:-5] in slugs for h in chk.links if h.endswith(".html")):
+        errs.append("body must link to at least one earlier post (slug.html) inside the text")
+    if d["group"] not in site_pages.GROUPS:
+        errs.append(f"group must be one of {sorted(site_pages.GROUPS)}")
+    for h in chk.links:
+        if re.fullmatch(r"[a-z0-9-]+\.html", h) and h[:-5] not in slugs:
+            errs.append(f"link to a post that does not exist: {h}")
+        if re.fullmatch(r"/[a-z0-9-]+\.html", h) and h not in own_pages | {"/blog.html"}:
+            errs.append(f"link to a page that does not exist: {h}")
     for h in chk.links:
         if not (h.startswith("/") or h.startswith("https://") or re.fullmatch(r"[a-z0-9-]+\.html", h)):
             errs.append(f"link not allowed: {h!r}")
@@ -197,6 +210,27 @@ def validate_draft(d, posts, today=None):
 
 # ───────────────────────────── rendering ─────────────────────────────
 
+def related_html(d, posts):
+    """Keep Reading box: the post's own picks, then the newest of the same group."""
+    by_slug = {p["slug"]: p for p in posts}
+    picks = [x for x in d.get("related", []) if x in by_slug]
+    for p in sorted(posts, key=lambda p: p["date"], reverse=True):
+        if p.get("group") == d.get("group") and p["slug"] != d["slug"] and p["slug"] not in picks:
+            picks.append(p["slug"])
+    items = "".join(f'                        <li><a href="{x}.html">{esc(by_slug[x]["title"])}</a></li>\n' for x in picks[:4])
+    items += f'                        <li><a href="../{site_pages.GUIDE}">{esc(site_pages.GUIDE_TITLE)}</a></li>\n'
+    return ('                <div class="blog-related">\n                    <h3>Keep Reading</h3>\n'
+            '                    <ul>\n' + items + '                    </ul>\n                </div>\n')
+
+
+def refresh_related(text, d, posts):
+    """Older posts gain links to newer ones each time the site is rebuilt."""
+    box = related_html(d, posts)
+    if 'class="blog-related"' in text:
+        return re.sub(r' *<div class="blog-related">.*?</div>\n', lambda m: box, text, count=1, flags=re.S)
+    return re.sub(r'( *</div>\s*</article>)', lambda m: box + m.group(1), text, count=1)
+
+
 def render_post(d, posts):
     img = d["image"]
     w, h = img_dims(img, 1600)
@@ -208,16 +242,7 @@ def render_post(d, posts):
             f'<a href="https://unsplash.com/@{esc(img["credit_username"])}?{UTM}" target="_blank" rel="noopener">{esc(img["credit_name"])}</a>'
             f' on <a href="https://unsplash.com/?{UTM}" target="_blank" rel="noopener">Unsplash</a></p>\n'
         )
-    by_slug = {p["slug"]: p for p in posts}
-    rel_items = "".join(
-        f'                        <li><a href="{r}.html">{esc(by_slug[r]["title"])}</a></li>\n' for r in d["related"])
-    related = (
-        '                <div class="blog-related">\n'
-        '                    <h3>Keep Reading</h3>\n'
-        '                    <ul>\n' + rel_items +
-        '                    </ul>\n'
-        '                </div>\n'
-    )
+    related = related_html(d, posts)
     posting = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -370,8 +395,9 @@ def bump_lastmod(text, loc, date):
     return pat.sub(lambda m: m.group(1) + max(m.group(2), date) + m.group(3), text)
 
 
-def build_shared(posts):
+def build_shared(posts, new_pages=None):
     """Return {path: new_text} for every generated file."""
+    new_pages = new_pages or {}
     posts = sorted(posts, key=lambda p: p["date"], reverse=True)
     newest = posts[0]["date"]
     out = {}
@@ -384,9 +410,18 @@ def build_shared(posts):
     out[p] = replace_between(p.read_text(encoding="utf-8"), "HOME-BLOG-CARDS", home_cards_html(posts), p)
     p = ROOT / "sitemap.xml"
     t = replace_between(p.read_text(encoding="utf-8"), "BLOG-POSTS", sitemap_html(posts), p)
+    t = replace_between(t, "SITE-PAGES", site_pages.sitemap(max(newest, PAGES_UPDATED)), p)
     t = bump_lastmod(t, SITE + "/", newest)
     t = bump_lastmod(t, SITE + "/blog.html", newest)
     out[p] = t
+    for name, page in site_pages.build(TEMPLATE.read_text(encoding="utf-8"), posts).items():
+        if "{{" in page:
+            raise Problem(f"template placeholder left unfilled in {name}")
+        check_jsonld(name, page)
+        out[ROOT / name] = page
+    for d in posts:
+        p = ROOT / "blog" / f"{d['slug']}.html"
+        out[p] = refresh_related(new_pages.get(p) or p.read_text(encoding="utf-8"), d, posts)
     return out
 
 
@@ -406,7 +441,7 @@ def check_all(posts):
     try:
         built = build_shared(posts)
         for path, text in built.items():
-            if path.read_text(encoding="utf-8") != text:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
                 errs.append(f"{path.name} is out of date (run --rebuild)")
     except Problem as e:
         errs.append(str(e))
@@ -441,10 +476,10 @@ def main():
                                            "card_title", "card_text", "read_more", "image")}
             entry["modified"] = draft["date"]
             entry["keywords"] = draft["keywords"]
+            entry["group"] = draft["group"]
             entry["related"] = draft["related"]
             posts.append(entry)
-            built = build_shared(posts)
-            (ROOT / "blog" / f"{draft['slug']}.html").write_text(page, encoding="utf-8")
+            built = build_shared(posts, {ROOT / "blog" / f"{draft['slug']}.html": page})
             for path, text in built.items():
                 path.write_text(text, encoding="utf-8")
             POSTS_JSON.write_text(json.dumps(posts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

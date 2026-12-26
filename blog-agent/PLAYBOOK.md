@@ -10,6 +10,7 @@ Files:
 - `posts.json` — the list of all posts; the blog page, homepage cards and sitemap are built from it
 - `post-template.html` — the page layout every post uses (do not edit per post)
 - `publish_post.py` — validates a draft and updates every file that lists posts
+- `site_pages.py` — words and layout for the parent's guide and the four class pages (rebuilt automatically)
 - `drafts/` — one JSON file per post as it was published
 
 ## Steps for one run
@@ -44,9 +45,13 @@ Match the existing posts (read one in `blog/` before writing):
   Families may speak Marathi, Hindi and English at home.
 - Audience: parents of 2–6 year olds in Aurangabad (Chhatrapati Sambhajinagar).
 - 700–1,000 words. A short opening paragraph, then 4–7 sections, each with an `<h3>` heading
-  and 1–3 short paragraphs or a short list. End with a closing paragraph that links to
-  `/#programs` (or `/#contact` for admission topics) with descriptive link text,
-  e.g. "our Playgroup and Nursery programs in Aurangabad".
+  and 1–3 short paragraphs or a short list.
+- **Links inside the text (required):** at least one earlier post (`slug.html`), and at least one of
+  `/preschool-guide-aurangabad.html`, `/playgroup-aurangabad.html`, `/nursery-school-aurangabad.html`,
+  `/jr-kg-aurangabad.html`, `/sr-kg-aurangabad.html`: whichever class suits the topic's age. Close with a
+  paragraph linking to it in descriptive words. Every `choosing` post links to the guide.
+- **Depth over noise:** answer one real question fully. Prefer something specific and useful over general
+  advice found everywhere. You may mention TinyTots events already described in `site_pages.py`; never invent others.
 - Mention Aurangabad / Chh Sambhajinagar naturally 2–4 times. No keyword stuffing.
 - Concrete, doable tips with Indian household materials. No product or brand endorsements.
 - Health topics: general, gentle guidance only, and suggest consulting a paediatrician
@@ -109,8 +114,11 @@ queries such as "indian preschool classroom" often return nothing.
     "alt": "Toddler washing hands at a small sink",
     "credit_name": "Jane Doe", "credit_username": "janedoe", "unsplash_id": "abc123"
   },
+  "group": "routines",
   "related": ["when-should-kids-start-preschool"],
   "body_html": "<p>Opening…</p>\n<h3>Heading</h3>\n<p>…</p>"
 }
 ```
+`group` is one of `choosing`, `learning`, `routines`, `festivals`. The guide lists the post under it, and
+posts in the same group link to each other.
 `date` is today's date in India time (YYYY-MM-DD).

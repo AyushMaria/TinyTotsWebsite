@@ -141,3 +141,11 @@
 .blog-post-content ul,
 .blog-post-content ol { margin: 0 0 18px; padding-left: 22px; }
 .blog-post-content li { margin-bottom: 8px; line-height: 1.7; color: #5a5a5a; }
+
+/* ─── Class pages and parent's guide ───────────────── */
+.blog-post-image--tall { height: 440px; }
+.blog-post-image--tall img { object-position: center 25%; }
+.page-contact { margin-top: 24px; color: #5a5a5a; line-height: 1.8; }
+.page-contact a, .hero-guide a { color: #4a6d41; font-weight: 700; }
+.hero-guide { margin-top: 14px !important; }
+@media (max-width: 768px) { .blog-post-image--tall { height: 300px; } }

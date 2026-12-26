@@ -1265,3 +1265,4 @@ img { display: block; max-width: 100%; height: auto; }
 .btn-primary {
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
+.program-more { display: inline-block; margin-top: 16px; color: #4a6d41; font-weight: 700; }

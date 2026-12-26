@@ -15,7 +15,12 @@
       "alt": "When should kids start preschool in Aurangabad — age guide by TinyTots"
     },
     "existing_page": true,
-    "modified": "2026-10-27"
+    "modified": "2026-12-26",
+    "group": "choosing",
+    "related": [
+      "how-to-choose-preschool-aurangabad",
+      "playgroup-nursery-jr-kg-sr-kg-difference"
+    ]
   },
   {
     "slug": "healthy-lunch-ideas",
@@ -33,7 +38,11 @@
       "alt": "Healthy lunch ideas for nursery and playgroup children"
     },
     "existing_page": true,
-    "modified": "2026-10-27"
+    "modified": "2026-12-26",
+    "group": "routines",
+    "related": [
+      "winter-care-toddlers-aurangabad"
+    ]
   },
   {
     "slug": "helping-child-navigate-emotions",
@@ -51,7 +60,12 @@
       "alt": "Helping children navigate big emotions at preschool age"
     },
     "existing_page": true,
-    "modified": "2026-10-27"
+    "modified": "2026-12-26",
+    "group": "routines",
+    "related": [
+      "calm-bedtime-routine-preschoolers",
+      "reading-aloud-to-preschoolers"
+    ]
   },
   {
     "slug": "fun-home-activities-toddlers",
@@ -69,7 +83,12 @@
       "alt": "Fun home activities for toddlers from TinyTots Aurangabad preschool"
     },
     "existing_page": true,
-    "modified": "2026-10-27"
+    "modified": "2026-12-26",
+    "group": "learning",
+    "related": [
+      "fine-motor-activities-before-writing",
+      "reading-aloud-to-preschoolers"
+    ]
   },
   {
     "slug": "playgroup-nursery-jr-kg-sr-kg-difference",
@@ -89,7 +108,7 @@
       "credit_username": "ucaslexander",
       "unsplash_id": "sJuDgtkUyYs"
     },
-    "modified": "2026-10-27",
+    "modified": "2026-12-26",
     "keywords": [
       "playgroup vs nursery",
       "difference between Jr KG and Sr KG",
@@ -98,9 +117,10 @@
       "playgroup in Aurangabad"
     ],
     "related": [
-      "when-should-kids-start-preschool",
-      "fun-home-activities-toddlers"
-    ]
+      "how-to-choose-preschool-aurangabad",
+      "when-should-kids-start-preschool"
+    ],
+    "group": "choosing"
   },
   {
     "slug": "how-to-choose-preschool-aurangabad",
@@ -131,7 +151,8 @@
     "related": [
       "playgroup-nursery-jr-kg-sr-kg-difference",
       "when-should-kids-start-preschool"
-    ]
+    ],
+    "group": "choosing"
   },
   {
     "slug": "winter-care-toddlers-aurangabad",
@@ -161,8 +182,10 @@
     ],
     "related": [
       "healthy-lunch-ideas",
-      "fun-home-activities-toddlers"
-    ]
+      "fun-home-activities-toddlers",
+      "makar-sankranti-with-little-ones"
+    ],
+    "group": "routines"
   },
   {
     "slug": "screen-time-toddlers-preschoolers",
@@ -193,7 +216,8 @@
     "related": [
       "fun-home-activities-toddlers",
       "helping-child-navigate-emotions"
-    ]
+    ],
+    "group": "learning"
   },
   {
     "slug": "calm-bedtime-routine-preschoolers",
@@ -224,7 +248,8 @@
     "related": [
       "screen-time-toddlers-preschoolers",
       "helping-child-navigate-emotions"
-    ]
+    ],
+    "group": "routines"
   },
   {
     "slug": "fine-motor-activities-before-writing",
@@ -255,7 +280,8 @@
     "related": [
       "fun-home-activities-toddlers",
       "playgroup-nursery-jr-kg-sr-kg-difference"
-    ]
+    ],
+    "group": "learning"
   },
   {
     "slug": "makar-sankranti-with-little-ones",
@@ -286,7 +312,8 @@
     "related": [
       "winter-care-toddlers-aurangabad",
       "fine-motor-activities-before-writing"
-    ]
+    ],
+    "group": "festivals"
   },
   {
     "slug": "raising-bilingual-child-marathi-hindi-english",
@@ -317,7 +344,8 @@
     "related": [
       "fun-home-activities-toddlers",
       "when-should-kids-start-preschool"
-    ]
+    ],
+    "group": "learning"
   },
   {
     "slug": "reading-aloud-to-preschoolers",
@@ -348,6 +376,7 @@
     "related": [
       "calm-bedtime-routine-preschoolers",
       "raising-bilingual-child-marathi-hindi-english"
-    ]
+    ],
+    "group": "learning"
   }
 ]
