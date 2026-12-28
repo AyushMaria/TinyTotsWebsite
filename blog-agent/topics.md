@@ -6,7 +6,6 @@ so they come first. The word in brackets is the draft's `group`.
 When published, tick it: `- [x] … — <slug>, <date>`. When adding ideas, keep this order:
 choosing first, then learning and routines, with festivals 2–4 weeks before the date.
 
-- [ ] [choosing] Settling into preschool: handling separation anxiety and first-day tears — season: any
 - [ ] [choosing] Preschool admission in Aurangabad: papers, timelines and age rules to check (verify every rule with an official source) — season: Dec–Apr
 - [ ] [festivals] Holi with young children: safe colours and gentle fun — season: Feb–Mar
 - [ ] [choosing] Is your child ready for Class 1? A Sr KG readiness checklist — season: Jan–Apr
@@ -40,3 +39,4 @@ choosing first, then learning and routines, with festivals 2–4 weeks before th
 - [x] Fine motor activities that get hands ready for writing — season: any — fine-motor-activities-before-writing, 2026-11-30
 - [x] Raising a bilingual child: Marathi, Hindi and English at home — season: any — raising-bilingual-child-marathi-hindi-english, 2026-12-14
 - [x] Reading aloud to preschoolers: why it matters and how to start — season: any — reading-aloud-to-preschoolers, 2026-12-21
+- [x] Settling into preschool: handling separation anxiety and first-day tears — season: any — settling-into-preschool-separation-anxiety, 2026-12-28
